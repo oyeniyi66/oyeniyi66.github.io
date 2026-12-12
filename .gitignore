@@ -1,0 +1,10 @@
+# Local editor / tooling config
+.claude/
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Unused old profile image (kept locally, not published)
+assets/images/profile-old.jpg

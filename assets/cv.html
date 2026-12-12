@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oyeniyi John Ayomide — CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #2563eb;
+      --text:   #111827;
+      --muted:  #6b7280;
+      --light:  #f3f4f6;
+      --border: #e5e7eb;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9fafb;
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    /* Print button — hidden when printing */
+    .print-bar {
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .print-bar p { font-size: 13px; opacity: 0.8; }
+    .print-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .print-btn:hover { background: #1d4ed8; }
+
+    /* Page */
+    .page {
+      max-width: 760px;
+      margin: 28px auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .cv-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 36px 44px 32px;
+    }
+
+    .cv-name {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .cv-title {
+      font-size: 14px;
+      color: #60a5fa;
+      font-weight: 500;
+      margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .cv-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    .cv-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+    .cv-contact-item:hover { color: #93c5fd; }
+    .cv-contact-item svg { flex-shrink: 0; }
+
+    /* Body */
+    .cv-body {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 0;
+    }
+
+    .cv-main { padding: 32px 40px 40px; border-right: 1px solid var(--border); }
+    .cv-side { padding: 32px 28px 40px; background: #f8fafc; }
+
+    /* Sections */
+    .section { margin-bottom: 28px; }
+    .section:last-child { margin-bottom: 0; }
+
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--accent);
+    }
+
+    /* Experience / Education items */
+    .item { margin-bottom: 18px; }
+    .item:last-child { margin-bottom: 0; }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .item-period {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .item-sub {
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .item-desc {
+      font-size: 12.5px;
+      color: #374151;
+      line-height: 1.65;
+    }
+
+    .item-bullets {
+      list-style: none;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .item-bullets li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 12.5px;
+      color: #374151;
+      line-height: 1.55;
+    }
+    .item-bullets li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .item-bullets strong { color: var(--text); font-weight: 600; }
+
+    /* Projects */
+    .project-item {
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: var(--light);
+      border-radius: 6px;
+      border-left: 3px solid var(--accent);
+    }
+    .project-item:last-child { margin-bottom: 0; }
+
+    .project-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .project-desc {
+      font-size: 11.5px;
+      color: #4b5563;
+      line-height: 1.55;
+      margin-bottom: 5px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 1px 7px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border-radius: 100px;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    /* Sidebar */
+    .skill-group { margin-bottom: 18px; }
+    .skill-group:last-child { margin-bottom: 0; }
+
+    .skill-group-name {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .skill-row {
+      font-size: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .skill-row::before {
+      content: '';
+      display: block;
+      width: 5px;
+      height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; font-size: 12.5px; }
+      .print-bar { display: none; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+      a { color: inherit; text-decoration: none; }
+      .cv-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .project-item { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .cv-side { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-bar">
+    <p>To save as PDF: click Print and choose "Save as PDF" as the printer.</p>
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="page">
+
+    <!-- HEADER -->
+    <div class="cv-header">
+      <h1 class="cv-name">Oyeniyi John Ayomide</h1>
+      <p class="cv-title">Flutter Developer &nbsp;·&nbsp; Cross-Platform Mobile Apps (Android &amp; iOS)</p>
+      <div class="cv-contacts">
+        <a href="mailto:oyeniyijohn66@gmail.com" class="cv-contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          oyeniyijohn66@gmail.com
+        </a>
+        <a href="https://github.com/oyeniyi66" target="_blank" class="cv-contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          github.com/oyeniyi66
+        </a>
+        <a href="https://x.com/Ayo_mideO" target="_blank" class="cv-contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          x.com/Ayo_mideO
+        </a>
+        <span class="cv-contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Nigeria
+        </span>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div class="cv-body">
+
+      <!-- MAIN COLUMN -->
+      <div class="cv-main">
+
+        <!-- Summary -->
+        <div class="section">
+          <div class="section-title">Professional Summary</div>
+          <p style="font-size:12.5px;color:#374151;line-height:1.7;">
+            Flutter developer with 3+ years in tech, building and shipping cross-platform
+            mobile apps for Android and iOS from a single codebase. I take products from
+            idea to release: clean Dart architecture, responsive UI, and Firebase, REST and
+            FastAPI backends. I have delivered apps for a paying client, a published research
+            tool, and a range of consumer-style apps, and I work well on remote teams under
+            real deadlines.
+          </p>
+        </div>
+
+        <!-- Experience -->
+        <div class="section">
+          <div class="section-title">Experience</div>
+
+          <div class="item">
+            <div class="item-header">
+              <span class="item-title">Flutter Developer</span>
+              <span class="item-period">2023 &ndash; Present</span>
+            </div>
+            <div class="item-sub">Freelance / Independent &nbsp;·&nbsp; Remote</div>
+            <ul class="item-bullets">
+              <li>Design, build and ship cross-platform mobile apps for Android and iOS in Flutter and Dart, owning each product from architecture through release.</li>
+              <li>Delivered a <strong>laundry management app</strong> for a local business to handle customer orders, pickups and service workflows, backed by Firebase real-time data.</li>
+              <li>Built a <strong>Volterra integral-equation solver</strong> pairing a Flutter front end with a FastAPI/Python backend, used as a working research tool.</li>
+              <li>Shipped a range of apps including a 3D model viewer, weather app (REST API), quiz and board games, and a student accommodation app.</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <div class="item-header">
+              <span class="item-title">Software Engineering Intern</span>
+              <span class="item-period">2023</span>
+            </div>
+            <div class="item-sub">HNG Internship &nbsp;·&nbsp; Remote</div>
+            <ul class="item-bullets">
+              <li>Selected into one of Africa's most competitive remote tech internships, building and shipping tasks on tight weekly deadlines.</li>
+              <li>Collaborated with developers across disciplines, strengthening version control, code review and remote-team workflows.</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <div class="item-header">
+              <span class="item-title">Community Moderator</span>
+              <span class="item-period">2024</span>
+            </div>
+            <div class="item-sub">Prize Protocol &nbsp;·&nbsp; Web3 / Crypto</div>
+            <ul class="item-bullets">
+              <li>Moderated and grew the community for a live Web3 project, keeping communication clear between the team and members.</li>
+              <li>Onboarded new members and kept day-to-day discussion running smoothly; recognised with sponsorship of my university convocation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="section">
+          <div class="section-title">Education</div>
+          <div class="item">
+            <div class="item-header">
+              <span class="item-title">B.Sc. Mathematics</span>
+              <span class="item-period">University of Ilorin</span>
+            </div>
+            <div class="item-sub">Final year project: Flutter app solving Volterra integral equations</div>
+          </div>
+        </div>
+
+        <!-- Selected Projects -->
+        <div class="section">
+          <div class="section-title">Selected Projects</div>
+
+          <div class="project-item">
+            <div class="project-name">Volterra VIM Solver &nbsp;<span style="font-weight:400;color:#6b7280;font-size:11px;">· Final Year Research Project</span></div>
+            <p class="project-desc">Solves linear and nonlinear Volterra integral equations using the Variational Iteration Method. Flutter front end over a FastAPI/Python computation backend. Built from scratch as my B.Sc. Mathematics final year project.</p>
+            <div class="project-tags">
+              <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">FastAPI</span><span class="tag">Python</span>
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-name">Skyline &nbsp;<span style="font-weight:400;color:#6b7280;font-size:11px;">· Weather &amp; Step Tracking</span></div>
+            <p class="project-desc">Flutter app that pairs live weather (Open-Meteo) with real step tracking from the phone's sensors, then blends temperature, rain, UV, wind and air quality into a walkability score and a best-time-to-walk timeline. Live demo and source on GitHub.</p>
+            <div class="project-tags">
+              <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Open-Meteo API</span><span class="tag">Provider</span>
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-name">Laundry App &amp; Other Apps &nbsp;<span style="font-weight:400;color:#6b7280;font-size:11px;">· Client &amp; personal projects</span></div>
+            <p class="project-desc">A laundry ordering app for a local business (orders, pickups, wallet, PDF receipts and an admin dashboard on Firebase), currently being finished. Alongside it, a range of other apps: Country Explorer (live REST data for 254 countries), a 3D avatar studio, a two-player dice battle game, Ludo, a quiz app, and Dormio, a student accommodation app built with a team.</p>
+            <div class="project-tags">
+              <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span><span class="tag">REST APIs</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="cv-side">
+
+        <div class="section">
+          <div class="section-title">Mobile Dev</div>
+          <div class="skill-group">
+            <div class="skill-list">
+              <span class="skill-row">Flutter</span>
+              <span class="skill-row">Dart</span>
+              <span class="skill-row">Android</span>
+              <span class="skill-row">iOS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Backend & APIs</div>
+          <div class="skill-group">
+            <div class="skill-list">
+              <span class="skill-row">Firebase</span>
+              <span class="skill-row">REST APIs</span>
+              <span class="skill-row">FastAPI</span>
+              <span class="skill-row">Python</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Tools</div>
+          <div class="skill-group">
+            <div class="skill-list">
+              <span class="skill-row">Git & GitHub</span>
+              <span class="skill-row">VS Code</span>
+              <span class="skill-row">Cursor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Strengths</div>
+          <div class="skill-group">
+            <div class="skill-list">
+              <span class="skill-row">Problem Solving</span>
+              <span class="skill-row">Analytical Thinking</span>
+              <span class="skill-row">Debugging</span>
+              <span class="skill-row">Mathematics</span>
+              <span class="skill-row">Fast Learner</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Currently Advancing</div>
+          <div class="skill-group">
+            <div class="skill-list">
+              <span class="skill-row">BLoC &amp; Riverpod</span>
+              <span class="skill-row">Flutter Animations</span>
+              <span class="skill-row">Clean Architecture</span>
+              <span class="skill-row">Flutter Testing</span>
+              <span class="skill-row">Advanced Firebase</span>
+              <span class="skill-row">REST API Design</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Open To</div>
+          <p style="font-size:12px;color:#374151;line-height:1.6;">
+            Flutter / mobile developer roles and freelance app projects, remote or on-site.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Oyeniyi John Ayomide — Flutter Developer building cross-platform mobile apps with clean architecture and great user experience." />
+  <meta name="theme-color" content="#131110" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Oyeniyi John Ayomide — Flutter Developer" />
+  <meta property="og:description" content="Flutter Developer and Mathematics Graduate building mobile applications that solve real-world problems." />
+  <meta property="og:image" content="assets/images/og-preview.png" />
+  <!-- Replace with your deployed URL: <meta property="og:url" content="https://YOUR_DOMAIN" /> -->
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Oyeniyi John Ayomide — Flutter Developer" />
+  <meta name="twitter:description" content="Flutter Developer and Mathematics Graduate building mobile applications that solve real-world problems." />
+  <meta name="twitter:image" content="assets/images/og-preview.png" />
+
+  <title>Oyeniyi John Ayomide — Flutter Developer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <script>
+    /* Apply saved colour theme before first paint (no flash) */
+    try { var t = localStorage.getItem('oja-theme'); if (t && t !== 'copper') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=23" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header" role="banner">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#home" class="nav-logo" aria-label="Oyeniyi John Ayomide — Home">
+        <span class="logo-text">OJA</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#learning" class="nav-link">Advancing</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#game" class="nav-link">Game</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="theme-picker" id="theme-picker">
+        <button type="button" class="theme-trigger" id="theme-trigger" aria-expanded="false" aria-controls="theme-wheel" aria-label="Choose a colour theme" title="Change colour">
+          <span class="theme-trigger-dot" aria-hidden="true"></span>
+        </button>
+        <div class="theme-wheel" id="theme-wheel" role="radiogroup" aria-label="Colour theme">
+          <div class="theme-wheel-label" aria-hidden="true"><span>Colour<strong id="theme-wheel-name">Copper</strong></span></div>
+          <button type="button" class="theme-swatch" style="--i:0" role="radio" aria-checked="true" data-theme-choice="copper" data-theme-name="Copper" aria-label="Copper" title="Copper" tabindex="-1"></button>
+          <button type="button" class="theme-swatch" style="--i:1" role="radio" aria-checked="false" data-theme-choice="gold" data-theme-name="Gold" aria-label="Gold" title="Gold" tabindex="-1"></button>
+          <button type="button" class="theme-swatch" style="--i:2" role="radio" aria-checked="false" data-theme-choice="lime" data-theme-name="Lime" aria-label="Lime" title="Lime" tabindex="-1"></button>
+          <button type="button" class="theme-swatch" style="--i:3" role="radio" aria-checked="false" data-theme-choice="emerald" data-theme-name="Emerald" aria-label="Emerald" title="Emerald" tabindex="-1"></button>
+          <button type="button" class="theme-swatch" style="--i:4" role="radio" aria-checked="false" data-theme-choice="sky" data-theme-name="Sky" aria-label="Sky" title="Sky" tabindex="-1"></button>
+          <button type="button" class="theme-swatch" style="--i:5" role="radio" aria-checked="false" data-theme-choice="navy" data-theme-name="Navy" aria-label="Navy" title="Navy" tabindex="-1"></button>
+          <button type="button" class="theme-swatch" style="--i:6" role="radio" aria-checked="false" data-theme-choice="violet" data-theme-name="Violet" aria-label="Violet" title="Violet" tabindex="-1"></button>
+          <button type="button" class="theme-swatch" style="--i:7" role="radio" aria-checked="false" data-theme-choice="rose" data-theme-name="Rose" aria-label="Rose" title="Rose" tabindex="-1"></button>
+          <button type="button" class="theme-swatch" style="--i:8" role="radio" aria-checked="false" data-theme-choice="crimson" data-theme-name="Crimson" aria-label="Crimson" title="Crimson" tabindex="-1"></button>
+        </div>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="#home" class="mobile-nav-link">Home</a></li>
+        <li><a href="#about" class="mobile-nav-link">About</a></li>
+        <li><a href="#experience" class="mobile-nav-link">Experience</a></li>
+        <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+        <li><a href="#learning" class="mobile-nav-link">Advancing</a></li>
+        <li><a href="#education" class="mobile-nav-link">Education</a></li>
+        <li><a href="#game" class="mobile-nav-link">Game</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="home" aria-label="Introduction">
+      <div class="container hero-inner">
+        <div class="hero-content" data-animate="fade-up">
+
+          <div class="hero-availability">
+            <span class="availability-dot"></span>
+            Open to Full-time Opportunities
+          </div>
+
+          <p class="hero-greeting">Hi, I'm</p>
+          <h1 class="hero-name">Oyeniyi John<br /><span class="accent">Ayomide</span></h1>
+
+          <p class="hero-title">
+            <span id="typing-text" aria-label="Flutter Developer"></span><span class="typing-cursor" aria-hidden="true">|</span>
+          </p>
+
+          <p class="hero-description">
+            I build cross-platform mobile applications with Flutter, focused on
+            clean architecture, great user experience, and shipping apps that
+            actually work on both Android and iOS.
+          </p>
+
+          <div class="hero-quick-stats">
+            <div class="quick-stat">
+              <span class="quick-stat-value">10+</span>
+              <span class="quick-stat-label">Apps Built</span>
+            </div>
+            <div class="quick-stat-divider"></div>
+            <div class="quick-stat">
+              <span class="quick-stat-value">3.5 yrs</span>
+              <span class="quick-stat-label">In Tech</span>
+            </div>
+            <div class="quick-stat-divider"></div>
+            <div class="quick-stat">
+              <span class="quick-stat-value">Flutter</span>
+              <span class="quick-stat-label">Primary Stack</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              View My Projects
+            </a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            <a href="assets/cv.html" class="btn btn-outline" id="cv-btn" target="_blank" rel="noopener noreferrer" aria-label="View CV">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download CV
+            </a>
+          </div>
+
+          <div class="hero-social">
+            <a href="https://www.linkedin.com/in/oyeniyi-john-976b46342" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn profile">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/oyeniyi66" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub profile">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="https://x.com/Ayo_mideO" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X (Twitter) profile">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              X
+            </a>
+            <a href="mailto:oyeniyijohn66@gmail.com" class="social-link" aria-label="Send email">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Email
+            </a>
+          </div>
+        </div>
+
+        <!-- Portrait -->
+        <div class="hero-portrait-wrap" data-animate="fade-in">
+          <span class="portrait-monogram" aria-hidden="true">OJA</span>
+          <div class="portrait-frame" aria-hidden="true"></div>
+          <figure class="hero-portrait">
+            <img src="assets/images/profile-full.jpg" alt="Oyeniyi John Ayomide in a white shirt, paisley tie and copper trousers, seated on a wooden stool" width="960" height="1200" fetchpriority="high" />
+            <figcaption class="portrait-caption">
+              <span class="portrait-caption-name">Oyeniyi John Ayomide</span>
+              <span class="portrait-caption-role">Flutter Developer · Mathematics Grad</span>
+            </figcaption>
+          </figure>
+
+          <div class="float-chip float-chip--1" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+            Flutter
+          </div>
+          <div class="float-chip float-chip--2" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Dart
+          </div>
+          <div class="float-chip float-chip--3" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7v10a2 2 0 002 2h12a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H6a2 2 0 00-2 2z"/></svg>
+            Firebase
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ========== SIGNATURE MARQUEE ========== -->
+    <div class="marquee" aria-label="Core stack: Flutter, Dart, Firebase, Clean Architecture, REST APIs, Android, iOS, State Management, UI / UX, Git">
+      <div class="marquee-track" aria-hidden="true">
+        <div class="marquee-group"><span>Flutter</span><i aria-hidden="true">✦</i><span>Dart</span><i aria-hidden="true">✦</i><span>Firebase</span><i aria-hidden="true">✦</i><span>Clean Architecture</span><i aria-hidden="true">✦</i><span>REST APIs</span><i aria-hidden="true">✦</i><span>Android</span><i aria-hidden="true">✦</i><span>iOS</span><i aria-hidden="true">✦</i><span>State Management</span><i aria-hidden="true">✦</i><span>UI / UX</span><i aria-hidden="true">✦</i><span>Git</span><i aria-hidden="true">✦</i></div>
+        <div class="marquee-group"><span>Flutter</span><i aria-hidden="true">✦</i><span>Dart</span><i aria-hidden="true">✦</i><span>Firebase</span><i aria-hidden="true">✦</i><span>Clean Architecture</span><i aria-hidden="true">✦</i><span>REST APIs</span><i aria-hidden="true">✦</i><span>Android</span><i aria-hidden="true">✦</i><span>iOS</span><i aria-hidden="true">✦</i><span>State Management</span><i aria-hidden="true">✦</i><span>UI / UX</span><i aria-hidden="true">✦</i><span>Git</span><i aria-hidden="true">✦</i></div>
+      </div>
+    </div>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="about section" id="about" aria-label="About me">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <p class="section-label">Get to know me</p>
+          <h2 class="section-title">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text" data-animate="fade-up">
+            <p>
+              I'm a Flutter developer with about 3.5 years in tech. I build cross-platform
+              mobile apps for Android and iOS, and I like taking an idea all the way to a real
+              app people can actually use. Clean structure, a UI that feels good, and code I
+              won't be scared to open again six months later.
+            </p>
+            <p>
+              I've built over 10 apps so far. Some were for real use, like a laundry
+              management app for a local business and my final year project, a Flutter app that
+              solves Volterra integral equations, straight out of my Mathematics degree. Others
+              were me pushing myself with games, a 3D avatar studio and API-driven apps. Right
+              now most of my energy goes into <strong>Next Play</strong>, one app with 12 games
+              inside it that you can play online, locally on one phone, or against the computer.
+            </p>
+            <p>
+              I also spent time as a Community Moderator for <strong>Prize Protocol</strong>, a
+              Web3 project, and I hold a B.Sc. in Mathematics from the
+              <strong>University of Ilorin</strong>. That maths background is a big part of how
+              I think through a problem before I write a single line of code.
+            </p>
+
+            <div class="about-highlights">
+              <div class="highlight-item">
+                <div class="highlight-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5"/></svg>
+                </div>
+                <div>
+                  <strong>Flutter is my craft</strong>
+                  <p>I build cross-platform mobile apps with Flutter every day and keep getting better at it.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <div>
+                  <strong>I write clean code</strong>
+                  <p>Readable, well-structured Dart code that is easy to maintain and build on top of.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                </div>
+                <div>
+                  <strong>Always building</strong>
+                  <p>I learn by doing. New project, new problem, new thing figured out.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-card" data-animate="fade-in">
+            <div class="about-card-inner">
+              <div class="about-stat">
+                <span class="stat-value">Flutter</span>
+                <span class="stat-label">Primary Stack</span>
+              </div>
+              <div class="about-stat">
+                <span class="stat-value">10+</span>
+                <span class="stat-label">Flutter Apps Built</span>
+              </div>
+              <div class="about-stat">
+                <span class="stat-value">Web3</span>
+                <span class="stat-label">Moderator at Prize Protocol</span>
+              </div>
+              <div class="about-stat">
+                <span class="stat-value">Open</span>
+                <span class="stat-label">To Roles &amp; Freelance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EXPERIENCE ========== -->
+    <section class="experience section section-alt" id="experience" aria-label="Experience">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <p class="section-label">3.5 years in tech</p>
+          <h2 class="section-title">Experience</h2>
+        </div>
+
+        <div class="timeline" data-animate="fade-up">
+
+          <!-- Freelance Flutter Developer -->
+          <div class="timeline-item">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div class="timeline-org">
+                  <div class="timeline-org-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="timeline-role">Flutter Developer</h3>
+                    <p class="timeline-company">
+                      <span class="company-link">Freelance / Independent</span>
+                      <span class="timeline-type-badge">Remote</span>
+                    </p>
+                  </div>
+                </div>
+                <span class="timeline-status">2023 &ndash; Present</span>
+              </div>
+              <p class="timeline-description">
+                I build and ship cross-platform mobile apps for Android and iOS with Flutter.
+                I built a laundry management app for a local business, a Volterra integral
+                equation solver with a Flutter front end and a Python backend, and a bunch of
+                other apps like a 3D model viewer, a weather app, quiz and board games, and a
+                student accommodation app. I handle the whole thing, from the architecture to
+                the UI to getting it running well on a real device.
+              </p>
+              <div class="timeline-tags">
+                <span class="badge">Flutter</span>
+                <span class="badge">Dart</span>
+                <span class="badge">Firebase</span>
+                <span class="badge">REST APIs</span>
+                <span class="badge">FastAPI</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- HNG Internship -->
+          <div class="timeline-item">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div class="timeline-org">
+                  <div class="timeline-org-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="timeline-role">Software Engineering Intern</h3>
+                    <p class="timeline-company">
+                      <span class="company-link">HNG Internship</span>
+                      <span class="timeline-type-badge">Remote · Tech</span>
+                    </p>
+                  </div>
+                </div>
+                <span class="timeline-status">2023</span>
+              </div>
+              <p class="timeline-description">
+                I got into HNG, one of the most competitive remote tech internships in Africa.
+                I built and shipped tasks on tight weekly deadlines and worked with developers
+                from different backgrounds. It sharpened how I use version control, handle code
+                review and work on a remote team.
+              </p>
+              <div class="timeline-tags">
+                <span class="badge">Mobile Dev</span>
+                <span class="badge">Flutter</span>
+                <span class="badge">Remote Work</span>
+                <span class="badge">Collaboration</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prize Protocol -->
+          <div class="timeline-item">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div class="timeline-org">
+                  <div class="timeline-org-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="timeline-role">Community Moderator</h3>
+                    <p class="timeline-company">
+                      <a href="https://x.com/PrizeProtocol" target="_blank" rel="noopener noreferrer" class="company-link">Prize Protocol</a>
+                      <span class="timeline-type-badge">Web3 · Crypto</span>
+                    </p>
+                  </div>
+                </div>
+                <span class="timeline-status">2024</span>
+              </div>
+              <p class="timeline-description">
+                I worked as a Community Moderator for Prize Protocol. My job was keeping
+                the community running well, helping members out and making sure the team
+                and the community stayed connected. It was a good experience working inside
+                a live crypto project. Prize Protocol also sponsored my university
+                convocation, which I am genuinely grateful for.
+              </p>
+              <div class="timeline-tags">
+                <span class="badge">Community Management</span>
+                <span class="badge">Web3</span>
+                <span class="badge">Crypto</span>
+                <span class="badge">Moderation</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section class="skills section" id="skills" aria-label="Technical skills">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <p class="section-label">What I work with</p>
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
+
+        <div class="skills-grid" data-animate="fade-up">
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              Mobile Development
+            </h3>
+            <div class="skill-badges">
+              <span class="badge badge-primary">Flutter</span>
+              <span class="badge badge-primary">Dart</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7v10a2 2 0 002 2h12a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H6a2 2 0 00-2 2z"/></svg>
+              Backend &amp; Integration
+            </h3>
+            <div class="skill-badges">
+              <span class="badge">Firebase</span>
+              <span class="badge">REST APIs</span>
+              <span class="badge">FastAPI</span>
+              <span class="badge">Python</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+              Tools &amp; Environment
+            </h3>
+            <div class="skill-badges">
+              <span class="badge">Git</span>
+              <span class="badge">GitHub</span>
+              <span class="badge">VS Code</span>
+              <span class="badge">Cursor</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Foundational Strengths
+            </h3>
+            <div class="skill-badges">
+              <span class="badge">Problem Solving</span>
+              <span class="badge">Analytical Thinking</span>
+              <span class="badge">Debugging</span>
+              <span class="badge">Mathematics</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+              Testing
+            </h3>
+            <div class="skill-badges">
+              <span class="badge">Widget Tests</span>
+              <span class="badge">Unit Tests</span>
+              <span class="badge">Integration Tests</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CURRENTLY LEARNING ========== -->
+    <section class="learning section section-alt" id="learning" aria-label="Currently learning">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <p class="section-label">Beyond the basics</p>
+          <h2 class="section-title">Currently Advancing</h2>
+          <p class="section-description">I already build with these. Right now I'm pushing them further and using them to ship bigger, more advanced apps.</p>
+        </div>
+
+        <div class="learning-grid" data-animate="fade-up">
+
+          <!-- Flutter items — prominent -->
+          <div class="learning-card learning-card--featured">
+            <div class="learning-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="learning-body">
+              <h3>BLoC & Riverpod</h3>
+              <p>Going deeper into Flutter state management, working with the BLoC pattern and Riverpod to build apps that scale cleanly.</p>
+              <span class="learning-tag">Flutter</span>
+            </div>
+          </div>
+
+          <div class="learning-card learning-card--featured">
+            <div class="learning-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9" stroke-width="2.5"/><line x1="15" y1="9" x2="15.01" y2="9" stroke-width="2.5"/></svg>
+            </div>
+            <div class="learning-body">
+              <h3>Flutter Animations</h3>
+              <p>Mastering custom animations, Hero transitions, and AnimationController to build interfaces that feel alive.</p>
+              <span class="learning-tag">Flutter</span>
+            </div>
+          </div>
+
+          <div class="learning-card learning-card--featured">
+            <div class="learning-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h1v6H9zM14 9h1v6h-1z"/></svg>
+            </div>
+            <div class="learning-body">
+              <h3>Clean Architecture</h3>
+              <p>Structuring Flutter apps with proper separation of concerns, keeping the data, domain and presentation layers done right.</p>
+              <span class="learning-tag">Flutter</span>
+            </div>
+          </div>
+
+          <div class="learning-card learning-card--featured">
+            <div class="learning-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3l14 9-14 9V3z"/></svg>
+            </div>
+            <div class="learning-body">
+              <h3>Flutter Testing</h3>
+              <p>Writing unit tests, widget tests and integration tests to build Flutter apps that are reliable and production-ready.</p>
+              <span class="learning-tag">Flutter</span>
+            </div>
+          </div>
+
+          <!-- Brief other items -->
+          <div class="learning-card learning-card--featured">
+            <div class="learning-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7v10a2 2 0 002 2h12a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H6a2 2 0 00-2 2z"/><path d="M12 11v6m-3-3h6"/></svg>
+            </div>
+            <div class="learning-body">
+              <h3>Firebase Advanced</h3>
+              <p>Going deeper into Firebase: Cloud Functions, security rules and Firestore optimisation for apps that stay fast and safe at scale.</p>
+              <span class="learning-tag">Backend</span>
+            </div>
+          </div>
+
+          <div class="learning-card learning-card--featured">
+            <div class="learning-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="6" rx="1.5"/><rect x="2" y="15" width="20" height="6" rx="1.5"/><line x1="6" y1="6" x2="6.01" y2="6" stroke-width="2.5"/><line x1="6" y1="18" x2="6.01" y2="18" stroke-width="2.5"/></svg>
+            </div>
+            <div class="learning-body">
+              <h3>REST API Design</h3>
+              <p>Designing cleaner REST APIs with FastAPI so the backend and my Flutter apps talk to each other properly.</p>
+              <span class="learning-tag">Backend</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section class="projects section" id="projects" aria-label="Featured projects">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <p class="section-label">What I've built</p>
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
+
+        <div class="projects-grid" id="projects-grid" aria-live="polite">
+          <!-- Rendered by projects.js -->
+        </div>
+        <div class="projects-footer" data-animate="fade-up">
+          <button class="btn btn-secondary" id="projects-toggle">View All Projects</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EDUCATION ========== -->
+    <section class="education section section-alt" id="education" aria-label="Education">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <p class="section-label">My background and how I learned</p>
+          <h2 class="section-title">Education &amp; Learning</h2>
+        </div>
+
+        <div class="edu-card" data-animate="fade-up">
+          <div class="edu-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div class="edu-content">
+            <div class="edu-header">
+              <div>
+                <h3 class="edu-degree">Bachelor of Science (B.Sc.) in Mathematics</h3>
+                <p class="edu-institution">University of Ilorin, Nigeria</p>
+              </div>
+              <span class="edu-badge">Graduated</span>
+            </div>
+            <p class="edu-description">
+              Studying mathematics taught me how to break down hard problems into smaller,
+              solvable parts and think carefully before writing anything down. That same
+              habit shows up in how I build Flutter apps today. My final year project was a
+              Flutter application that solved Volterra integral equations, which pulled
+              together everything I had studied and everything I had been building.
+            </p>
+            <div class="edu-skills">
+              <span class="badge">Calculus</span>
+              <span class="badge">Linear Algebra</span>
+              <span class="badge">Numerical Analysis</span>
+              <span class="badge">Logical Reasoning</span>
+              <span class="badge">Abstract Thinking</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-card" data-animate="fade-up">
+          <div class="edu-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 7l-9 5-9-5 9-5 9 5z"/><path d="M5 10v5l9 5 9-5v-5"/><polyline points="11 13 14 13 14 10" stroke-width="2"/></svg>
+          </div>
+          <div class="edu-content">
+            <div class="edu-header">
+              <div>
+                <h3 class="edu-degree">Self-Taught Flutter Developer</h3>
+                <p class="edu-institution">Udemy &amp; YouTube &nbsp;·&nbsp; Self-study</p>
+              </div>
+              <span class="edu-badge">Since 2023</span>
+            </div>
+            <p class="edu-description">
+              Everything I know about Flutter, I taught myself. It started with a Udemy
+              Flutter course back in 2023, and from there I kept going with YouTube videos,
+              other courses and a lot of my own research. Most of what I can do today came
+              from building apps, getting stuck, searching for answers and figuring it out.
+              I am still learning the same way, every single day.
+            </p>
+            <div class="edu-skills">
+              <span class="badge">Udemy</span>
+              <span class="badge">YouTube</span>
+              <span class="badge">Self-Study</span>
+              <span class="badge">Learning by Building</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== WHAT I CAN HELP BUILD ========== -->
+    <section class="services section" id="services" aria-label="Services and areas of work">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <p class="section-label">Areas of interest</p>
+          <h2 class="section-title">What I Can Help Build</h2>
+        </div>
+
+        <div class="services-grid" data-animate="fade-up">
+
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2"/></svg>
+            </div>
+            <h3>Flutter Mobile Apps</h3>
+            <p>Cross-platform mobile applications built with Flutter and Dart, designed to work well on both Android and iOS.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Responsive UI Interfaces</h3>
+            <p>Thoughtful, polished application interfaces that adapt well to different screen sizes and provide good user experience.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7v10a2 2 0 002 2h12a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H6a2 2 0 00-2 2z"/><path d="M12 11v6m-3-3h6"/></svg>
+            </div>
+            <h3>Firebase Integration</h3>
+            <p>Authentication, Firestore database, and Firebase services integrated with Flutter apps to add backend functionality.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <h3>REST API Integration</h3>
+            <p>Connecting mobile apps to external APIs and backend services, handling data fetching, parsing, and state management.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3>Debugging &amp; Improvements</h3>
+            <p>Diagnosing and fixing issues in existing Flutter applications, improving performance and code clarity.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75"/></svg>
+            </div>
+            <h3>Collaboration &amp; Learning</h3>
+            <p>Open to contributing to team projects, learning from experienced developers, and taking on meaningful challenges.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== X & O GAME ========== -->
+    <section class="game section" id="game" aria-label="X and O game">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <p class="section-label">Take a break</p>
+          <h2 class="section-title">X &amp; O Game</h2>
+          <p class="section-description">A small game, built by hand. Beat the computer, or play against a friend.</p>
+        </div>
+
+        <div class="xo" data-animate="fade-up">
+          <div class="xo-board-wrap">
+            <div class="xo-board" id="xo-board" role="grid" aria-label="X and O board">
+              <button type="button" class="xo-cell" data-cell="0" aria-label="Row 1, column 1, empty"></button>
+              <button type="button" class="xo-cell" data-cell="1" aria-label="Row 1, column 2, empty"></button>
+              <button type="button" class="xo-cell" data-cell="2" aria-label="Row 1, column 3, empty"></button>
+              <button type="button" class="xo-cell" data-cell="3" aria-label="Row 2, column 1, empty"></button>
+              <button type="button" class="xo-cell" data-cell="4" aria-label="Row 2, column 2, empty"></button>
+              <button type="button" class="xo-cell" data-cell="5" aria-label="Row 2, column 3, empty"></button>
+              <button type="button" class="xo-cell" data-cell="6" aria-label="Row 3, column 1, empty"></button>
+              <button type="button" class="xo-cell" data-cell="7" aria-label="Row 3, column 2, empty"></button>
+              <button type="button" class="xo-cell" data-cell="8" aria-label="Row 3, column 3, empty"></button>
+              <svg class="xo-winline" id="xo-winline" viewBox="0 0 300 300" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0"/></svg>
+            </div>
+          </div>
+
+          <div class="xo-panel">
+            <p class="xo-status" id="xo-status" aria-live="polite"><span>Your move. You are <b>X</b>.</span></p>
+
+            <div class="xo-scores" aria-label="Score">
+              <div class="xo-score xo-score--x"><span class="xo-score-mark">X</span><span class="xo-score-val" id="xo-score-x">0</span><span class="xo-score-name" id="xo-name-x">You</span></div>
+              <div class="xo-score xo-score--d"><span class="xo-score-mark">=</span><span class="xo-score-val" id="xo-score-d">0</span><span class="xo-score-name">Draws</span></div>
+              <div class="xo-score xo-score--o"><span class="xo-score-mark">O</span><span class="xo-score-val" id="xo-score-o">0</span><span class="xo-score-name" id="xo-name-o">Computer</span></div>
+            </div>
+
+            <div class="xo-option">
+              <span class="xo-option-label" id="xo-mode-label">Opponent</span>
+              <div class="xo-seg" role="radiogroup" aria-labelledby="xo-mode-label">
+                <button type="button" role="radio" aria-checked="true" data-mode="cpu">Computer</button>
+                <button type="button" role="radio" aria-checked="false" data-mode="pvp">2 Players</button>
+              </div>
+            </div>
+
+            <div class="xo-option" id="xo-level-row">
+              <span class="xo-option-label" id="xo-level-label">Difficulty</span>
+              <div class="xo-seg" role="radiogroup" aria-labelledby="xo-level-label">
+                <button type="button" role="radio" aria-checked="false" data-level="easy">Easy</button>
+                <button type="button" role="radio" aria-checked="true" data-level="medium">Medium</button>
+                <button type="button" role="radio" aria-checked="false" data-level="hard">Unbeatable</button>
+              </div>
+            </div>
+
+            <div class="xo-actions">
+              <button type="button" class="btn btn-primary" id="xo-new">New round</button>
+              <button type="button" class="btn btn-outline" id="xo-reset">Reset score</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="contact section section-alt" id="contact" aria-label="Contact">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <p class="section-label">Get in touch</p>
+          <h2 class="section-title">Let's Work Together</h2>
+          <p class="section-description">
+            Whether you have a project in mind, a job opportunity, or just want
+            to connect, I'd love to hear from you.
+          </p>
+        </div>
+
+        <div class="contact-grid" data-animate="fade-up">
+
+          <div class="contact-info">
+            <h3>Contact Details</h3>
+            <p class="contact-intro">
+              I'm currently open to full-time roles, freelance projects, and
+              collaborative opportunities. Reach out through any of the channels
+              below and I'll get back to you.
+            </p>
+
+            <ul class="contact-list" role="list">
+              <li class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                  <span class="contact-item-label">Email</span>
+                  <a href="mailto:oyeniyijohn66@gmail.com?subject=Hello%20Oyeniyi%20(from%20your%20portfolio)" class="contact-item-value">oyeniyijohn66@gmail.com</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </div>
+                <div>
+                  <span class="contact-item-label">GitHub</span>
+                  <a href="https://github.com/oyeniyi66" target="_blank" rel="noopener noreferrer" class="contact-item-value">github.com/oyeniyi66</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </div>
+                <div>
+                  <span class="contact-item-label">LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/oyeniyi-john-976b46342" target="_blank" rel="noopener noreferrer" class="contact-item-value" aria-label="LinkedIn profile">in/oyeniyi-john</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </div>
+                <div>
+                  <span class="contact-item-label">X (Twitter)</span>
+                  <a href="https://x.com/Ayo_mideO" target="_blank" rel="noopener noreferrer" class="contact-item-value" aria-label="X (Twitter) profile">@Ayo_mideO</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-form-wrap">
+            <h3>Send a Message</h3>
+            <p class="form-note">
+              When you hit send, your email app opens with the message ready, so it
+              comes to me straight from your own email. You can also email me directly
+              at oyeniyijohn66@gmail.com.
+            </p>
+            <form class="contact-form" id="contact-form" novalidate aria-label="Contact form">
+              <div class="form-group">
+                <label for="form-name" class="form-label">Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="form-name" name="name" class="form-input" placeholder="Your name" required autocomplete="name" />
+                <span class="form-error" role="alert" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="form-email" class="form-label">Email <span aria-hidden="true">*</span></label>
+                <input type="email" id="form-email" name="email" class="form-input" placeholder="your@email.com" required autocomplete="email" />
+                <span class="form-error" role="alert" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="form-subject" class="form-label">Subject</label>
+                <input type="text" id="form-subject" name="subject" class="form-input" placeholder="What's this about?" autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="form-message" class="form-label">Message <span aria-hidden="true">*</span></label>
+                <textarea id="form-message" name="message" class="form-textarea" rows="5" placeholder="Tell me about your project or opportunity..." required></textarea>
+                <span class="form-error" role="alert" aria-live="polite"></span>
+              </div>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              <button type="submit" class="btn btn-primary btn-full">
+                Send Message
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">OJA</span>
+        <p class="footer-tagline">Flutter Developer · Mobile Apps</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#game">Game</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/oyeniyi-john-976b46342" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="https://github.com/oyeniyi66" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="https://x.com/Ayo_mideO" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Oyeniyi John Ayomide. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ========== PROJECT MODAL ========== -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-label="Project details" aria-hidden="true">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="js/projects.js?v=19"></script>
+  <script src="js/main.js?v=11"></script>
+  <script src="js/game.js?v=3"></script>
+</body>
+</html>
