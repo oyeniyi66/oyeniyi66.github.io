@@ -541,9 +541,19 @@ function openModal(project) {
   if (closeBtn) closeBtn.focus();
 }
 
+function stopModalVideo() {
+  const overlay = document.getElementById("modal-overlay");
+  if (!overlay) return;
+  overlay.querySelectorAll("video").forEach((vid) => {
+    vid.pause();
+    try { vid.currentTime = 0; } catch (e) {}
+  });
+}
+
 function closeModal() {
   const overlay = document.getElementById("modal-overlay");
   if (!overlay || !overlay.classList.contains("open")) return;
+  stopModalVideo();
   overlay.classList.remove("open");
   overlay.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
@@ -559,6 +569,11 @@ document.addEventListener("DOMContentLoaded", () => {
   if (overlay)  overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
   if (toggleBtn) toggleBtn.addEventListener("click", () => { showingAll = !showingAll; renderProjects(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+  // Stop the demo video's sound when the tab/app is backgrounded
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopModalVideo();
+  });
 
   renderProjects();
 });
