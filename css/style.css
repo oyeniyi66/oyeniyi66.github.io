@@ -496,7 +496,7 @@ code, kbd {
   grid-template-columns: minmax(0,1fr) minmax(300px, 420px);
   align-items: center;
   gap: var(--space-12);
-  padding-block: var(--space-20);
+  padding-block: var(--space-12);
   position: relative;
   z-index: 1;
 }
@@ -1302,7 +1302,7 @@ code, kbd {
 .modal-head { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
 .modal-head .modal-title { margin: 4px 0 0; }
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
@@ -2029,6 +2029,16 @@ code, kbd {
 }
 
 /* Tablet */
+/* On narrower / desktop-mode viewports, don't force a full-screen-tall hero
+   (that was causing huge empty gaps above the portrait and before the marquee) */
+@media (max-width: 1024px) {
+  .hero {
+    min-height: auto;
+    align-items: flex-start;
+  }
+  .hero-inner { padding-block: var(--space-10); }
+}
+
 @media (max-width: 900px) {
   .hero-inner {
     grid-template-columns: minmax(0, 1fr);
